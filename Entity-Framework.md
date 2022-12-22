@@ -5,6 +5,7 @@
 * [ContextFactory](#ContextFactory) 
 * [Add and Remove Data](#Add-Remove-Data) 
 * [Update Data](#Update-Data) 
+* [Where Data](#Where-Data) 
 
 ### Create-Model-Class
 ```c#
@@ -76,7 +77,7 @@ class CookbookContextFactory : IDesignTimeDbContextFactory<CookbookContext>
 
 [home](#home)
 
-### Add-Remove-Data
+### Add Remove Data
 ```c#
 var factory = new CookbookContextFactory();
 using var context = factory.CreateDbContext(args);
@@ -101,3 +102,14 @@ context.Dishes.Remove(porridge);
 ```
 
 [home](#home)
+
+### Where Data
+```c#
+ Console.WriteLine("Chenking for the Stars of 5");
+ var dishes = await context.Dishes
+    .Where(d => d.Title.Contains("Porridge"))
+    .ToListAsync();
+ Console.WriteLine($"Porridge total {dishes.Count} ");
+ if (dishes.Count != 1) Console.Error.WriteLine("Something not right");
+ Console.WriteLine($"Porridge has {dishes[0].Stars} stars" );
+```
