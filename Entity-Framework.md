@@ -6,6 +6,7 @@
 * [Add and Remove Data](#Add-Remove-Data) 
 * [Update Data](#Update-Data) 
 * [Where Data](#Where-Data) 
+* [Turn on console login](#Console-Login) 
 
 ### Create-Model-Class
 ```c#
@@ -113,3 +114,20 @@ context.Dishes.Remove(porridge);
  if (dishes.Count != 1) Console.Error.WriteLine("Something not right");
  Console.WriteLine($"Porridge has {dishes[0].Stars} stars" );
 ```
+
+[home](#home)
+
+### Console Login
+- Add `Microsoft.Extensions.Loggin.Console` to print generated SQL statements <br>
+   `dotnet add package Microsoft.Extensions.Logging.Console`
+- After installed the package you need to turn on the console login in your factory class
+```c#
+    var optionsBuilder = new DbContextOptionsBuilder<CookbookContext>();
+        optionsBuilder
+            .UseLoggerFactory(LoggerFactory.Create(builder => builder.AddConsole()))
+            .UseSqlServer(configuration["ConnectionStrings:DefaultConnection"]);
+```
+
+
+
+
