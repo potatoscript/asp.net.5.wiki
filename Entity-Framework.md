@@ -4,6 +4,7 @@
 * [DbContext](#DbContext) 
 * [ContextFactory](#ContextFactory) 
 * [Add and Remove Data](#Add-Remove-Data) 
+* [Update Data](#Update-Data) 
 
 ### Create-Model-Class
 ```c#
@@ -91,3 +92,12 @@ Console.WriteLine("Removing Porridge from database");
 context.Dishes.Remove(porridge);
 
 ```
+
+### Update Data
+```c#
+  porridge.Stars = 5;
+  await context.SaveChangesAsync();
+  Console.WriteLine("Changed stars to 5");
+```
+
+[home](#home)
