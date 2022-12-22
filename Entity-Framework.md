@@ -3,6 +3,7 @@
 * [Create Model Class](#Create-Model-Class) 
 * [DbContext](#DbContext) 
 * [ContextFactory](#ContextFactory) 
+* [Add and Remove Data](#Add-Remove-Data) 
 
 ### Create-Model-Class
 ```c#
@@ -70,4 +71,23 @@ class CookbookContextFactory : IDesignTimeDbContextFactory<CookbookContext>
         return new CookbookContext(optionsBuilder.Options);
     } 
 }
+```
+
+[home](#home)
+
+### Add-Remove-Data
+```c#
+var factory = new CookbookContextFactory();
+using var context = factory.CreateDbContext(args);
+
+Console.WriteLine("Add Porridge for breakfast");
+var porridge = new Dish { Title = "Breakfast Porridge", Notes = "This is sooooo good", Stars = 4 };
+
+context.Dishes.Add(porridge);
+await context.SaveChangesAsync();
+Console.WriteLine($"Added Porridge (id = {porridge.Id}) sucessfully");
+
+Console.WriteLine("Removing Porridge from database");
+context.Dishes.Remove(porridge);
+
 ```
