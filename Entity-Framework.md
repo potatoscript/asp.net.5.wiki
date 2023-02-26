@@ -1,8 +1,13 @@
 ### home
-1. Install two plugins with Nuget
-   - Microsoft.EntityFrameworkCore.SqlServer
-   - Microsoft.EntityFrameworkCore.Design
-
+1. Install plugins with Nuget 
+   - for using SqlServer
+     - Microsoft.EntityFrameworkCore.SqlServer
+     - Microsoft.EntityFrameworkCore.Design
+   - for using postgreSQL
+     - Microsoft.EntityFrameworkCore.Tools
+     - Microsoft.VisualStudio.Web.CodeGeneration.Design
+     - Npgsql.EntityFrameworkCore.PostgreSQL
+     
 2. Three steps to add EntityFramework into project
    - ① Create the entity model
      * [Create Model Class](#Create-Model-Class) 
