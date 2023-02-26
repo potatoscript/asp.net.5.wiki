@@ -140,7 +140,7 @@ class CookbookContextFactory : IDesignTimeDbContextFactory<CookbookContext>
 
    # for Postgresql 
    "ConnectionStrings": {
-    "DbContextConnection": "Server=localhost;Port=5432;Database=lim;UserId=lim;Password=lim"
+    "DefaultConnection": "Server=localhost;Port=5432;Database=potato;UserId=potato;Password=potato"
    }
 }
 ```
