@@ -125,7 +125,10 @@ class CookbookContextFactory : IDesignTimeDbContextFactory<CookbookContext>
   // Add services to the container.
   builder.Services.AddDbContext<CookbookContext>(options =>
   {
+       // for SqlServer
        options.UseSqlServer(connString);
+       // for Posgresql
+       options.UseNpgsql(ConnectionString);
   });
   
   builder.Services.AddControllers();
